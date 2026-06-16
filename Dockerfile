@@ -36,7 +36,10 @@ ENV KIMI_SESSION_DIR=/tmp/session/kimi \
     UPLOADS_DIR=/tmp/uploads \
     LOG_DIR=/tmp/logs \
     HOME=/tmp \
-    PORT=7860
+    PORT=7860 \
+    KIMI_PORT=7860 \
+    NON_INTERACTIVE=1 \
+    SKIP_ACCOUNT_MENU=1
 
 RUN install -d -o bun -g bun /tmp/session/kimi /tmp/session/deepseek /tmp/session/qwen /tmp/logs /tmp/uploads \
  && install -d -o bun -g bun /app/logs /app/uploads /app/session
@@ -45,4 +48,4 @@ USER bun
 
 EXPOSE 7860
 
-CMD ["bun", "run", "index.ts"]
+CMD ["bun", "run", "kimi.ts"]
