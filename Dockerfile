@@ -38,7 +38,8 @@ ENV KIMI_SESSION_DIR=/tmp/session/kimi \
     HOME=/tmp \
     PORT=7860
 
-RUN install -d -o bun -g bun /tmp/session/kimi /tmp/session/deepseek /tmp/session/qwen /tmp/logs /tmp/uploads
+RUN install -d -o bun -g bun /tmp/session/kimi /tmp/session/deepseek /tmp/session/qwen /tmp/logs /tmp/uploads \
+ && install -d -o bun -g bun /app/logs /app/uploads /app/session
 
 USER bun
 
