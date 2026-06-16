@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: kimi-gate
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 7860
+      - key: KIMI_TOKEN
+        sync: false
+      - key: DEEPSEEK_TOKEN
+        sync: false
+      - key: QWEN_TOKEN
+        sync: false
